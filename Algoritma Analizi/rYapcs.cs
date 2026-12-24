@@ -37,7 +37,11 @@ namespace Algoritma_Analizi
 
         private void btnRezYap_Click(object sender, EventArgs e)
         {
-           
+            if (comboBoxFilmAdi.SelectedItem == null || comboBoxSalon.SelectedItem == null || comboBoxSeans.SelectedItem == null)
+            {
+                MessageBox.Show("Lütfen film, salon ve seans seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             Sinemacs s =new Sinemacs();
             s.label5.Text = comboBoxFilmAdi.SelectedItem.ToString();
