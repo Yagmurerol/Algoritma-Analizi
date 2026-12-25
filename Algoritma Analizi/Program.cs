@@ -16,7 +16,16 @@ namespace Algoritma_Analizi
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            // Giriş formu gizlense de program açık kalır; son görünür pencere kapanınca program da kapanır
+            new Form1().Show();
+            Application.Idle += (s, e) =>
+            {
+                foreach (Form form in Application.OpenForms)
+                    if (form.Visible) return;
+                Application.Exit();
+            };
+            Application.Run();
         }
     }
 }

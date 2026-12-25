@@ -15,26 +15,27 @@ namespace Algoritma_Analizi
         public Admin()
         {
             InitializeComponent();
+            btnKullanıcılar.Click += btnKullanıcılar_Click;
         }
 
         private void btnRezervasyonlar_Click(object sender, EventArgs e)
         {
-            Rezervasyonlar rezervasyonlar = new Rezervasyonlar();
-            rezervasyonlar.Show();
-            this.Hide();
-
+            new Rezervasyonlar().Show();
         }
 
         private void btnFilmEkle_Click(object sender, EventArgs e)
         {
-            FilmEkle yeniForm = new FilmEkle();
-            yeniForm.Show();
+            new FilmEkle().Show();
         }
 
         private void btnKullanıcıEkle_Click(object sender, EventArgs e)
         {
-            KullaniciEkle yeniForm = new KullaniciEkle();
-            yeniForm.Show();
+            new KullaniciEkle().Show();
+        }
+
+        private void btnKullanıcılar_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(string.Join("\n", Depo.Veri.Kullanicilar.Select(k => k.KullaniciAdi + " - " + k.AdSoyad)), "Kullanıcılar");
         }
     }
 }

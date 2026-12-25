@@ -15,23 +15,27 @@ namespace Algoritma_Analizi
         public AnaSayfa(string kullaniciAdi)
         {
             InitializeComponent();
-            // Gelen kullanıcı adını lblHosgeldiniz Label'ına yazdırıyoruz
             lblHosgeldiniz.Text = $"Hoş geldiniz, {kullaniciAdi}!";
+            button2.Click += Rezervasyonlarim_Click;
         }
+
         private void AnaSayfa_Load(object sender, EventArgs e)
         {
-
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            rYapcs rYapcs = new rYapcs();
-            rYapcs.Show();
+            new rYapcs().Show();
+        }
 
-
-           
-
-
+        private void Rezervasyonlarim_Click(object sender, EventArgs e)
+        {
+            var liste = Depo.Veri.Rezervasyonlar
+                .Where(r => r.KullaniciAdi == Depo.Aktif.KullaniciAdi)
+                .OrderByDescending(r => r.Tarih)
+                .Select(r => r.ToString())
+                .ToList();
+            MessageBox.Show(liste.Count == 0 ? "Henüz rezervasyonunuz yok." : string.Join("\n", liste), "Rezervasyonlarım");
         }
     }
 }
