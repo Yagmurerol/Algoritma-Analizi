@@ -15,44 +15,26 @@ namespace Algoritma_Analizi
         public Rezervasyonlar()
         {
             InitializeComponent();
+            button1.Click += Listele_Click;
         }
 
         private void Rezervasyonlar_Load(object sender, EventArgs e)
         {
-            comboBox1.Items.Add("Salon 1");
-            comboBox1.Items.Add("Salon 2");
-            comboBox1.Items.Add("Salon 3");
-            comboBox1.Items.Add("Salon 4");
-
+            comboBox1.Items.AddRange(new object[] { "Salon 1", "Salon 2", "Salon 3", "Salon 4" });
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void Listele_Click(object sender, EventArgs e)
         {
-            Admin admin = new Admin();
-            admin.Show();
-            this.Hide();
-        }
-
-        private void gerioku_TextChanged(object sender, EventArgs e)
-        {
-
-            Admin adminSayfasi = new Admin();
-
-
-            adminSayfasi.Show();
-
-
-            this.Close();
+            listBox2.Items.Clear();
+            var liste = Depo.Veri.Rezervasyonlar.Where(r => r.Tarih.Date == dateTimePicker1.Value.Date
+                && (comboBox1.SelectedItem == null || r.Salon == comboBox1.SelectedItem.ToString()));
+            foreach (Rezervasyon r in liste.OrderBy(r => r.Seans)) listBox2.Items.Add(r);
+            if (listBox2.Items.Count == 0) listBox2.Items.Add("Rezervasyon yok.");
         }
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-            Admin adminSayfasi = new Admin();
-
-            adminSayfasi.Show();
-
-           
-            this.Close();
+            Close();
         }
     }
 }

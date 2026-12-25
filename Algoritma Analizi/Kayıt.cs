@@ -15,53 +15,31 @@ namespace Algoritma_Analizi
         public Kayıt()
         {
             InitializeComponent();
+            textSifre.UseSystemPasswordChar = true;
+            textSifretekrar.UseSystemPasswordChar = true;
         }
 
         private void btnKaydet_Click(object sender, EventArgs e)
         {
-            
-            if (textSifre.Text.Trim() != textSifretekrar.Text.Trim())
+            if (textSifre.Text != textSifretekrar.Text)
             {
                 MessageBox.Show("Girdiğiniz şifreler birbiriyle uyuşmuyor!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 textSifretekrar.Focus();
                 return;
             }
 
-            // 2. Zorunlu Alan Kontrolü
-            if (string.IsNullOrEmpty(textKadi.Text.Trim()) || string.IsNullOrEmpty(textSifre.Text))
+            string kullaniciAdi = textKadi.Text.Trim();
+            string hata = Depo.KullaniciEkle(kullaniciAdi, (textAd.Text.Trim() + " " + textSoyad.Text.Trim()).Trim(), textSifre.Text);
+            if (hata != null)
             {
-                MessageBox.Show("Lütfen Kullanıcı Adı ve Şifre alanlarını doldurunuz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(hata, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // 3. Cinsiyet Seçimi
-            string Cinsiyet = "Belirtilmedi";
-            if (rbKadin.Checked) Cinsiyet = "Kadın";
-            if (rbErkek.Checked) Cinsiyet = "Erkek";
-
-            // --- KAYIT BAŞARILI İŞLEMLERİ ---
-
-            string kullaniciAdi = textKadi.Text.Trim();
-
-            string mesaj = "Sayın " + textAd.Text + "\n" +
-                           "Kullanıcı Adı: " + kullaniciAdi + "\n" +
-                           "Cinsiyet: " + Cinsiyet + "\n" +
-                           "Kayıt işleminiz başarıyla tamamlandı!";
-
-            MessageBox.Show(mesaj, "Kayıt Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // Ana Sayfaya Yönlendirme
-            AnaSayfa anaSayfa = new AnaSayfa(kullaniciAdi);
-            anaSayfa.Show();
-            this.Hide();
-
-            // Formu Temizleme
-            textAd.Clear();
-            textSifre.Clear();
-            textSifretekrar.Clear();
-            // ... diğer kutular
+            MessageBox.Show("Kayıt tamamlandı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Depo.Aktif = Depo.Bul(kullaniciAdi);
+            new AnaSayfa(kullaniciAdi).Show();
+            Close();
         }
     }
-
 }
-

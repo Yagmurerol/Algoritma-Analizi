@@ -15,17 +15,35 @@ namespace Algoritma_Analizi
         public KullaniciEkle()
         {
             InitializeComponent();
+            textSifre.UseSystemPasswordChar = true;
+            textSifretekrar.UseSystemPasswordChar = true;
+            btnKaydet.Click += btnKaydet_Click;
+        }
+
+        private void btnKaydet_Click(object sender, EventArgs e)
+        {
+            if (textSifre.Text != textSifretekrar.Text)
+            {
+                MessageBox.Show("Girdiğiniz şifreler birbiriyle uyuşmuyor!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                textSifretekrar.Focus();
+                return;
+            }
+
+            string kullaniciAdi = textKadi.Text.Trim();
+            string hata = Depo.KullaniciEkle(kullaniciAdi, (textAd.Text.Trim() + " " + textSoyad.Text.Trim()).Trim(), textSifre.Text);
+            if (hata != null)
+            {
+                MessageBox.Show(hata, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            MessageBox.Show("Kayıt tamamlandı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Close();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            Admin adminSayfasi = new Admin();
-
-            // 2. Admin sayfasını aç
-            adminSayfasi.Show();
-
-            // 3. Şu an bulunduğun (Film Ekle) sayfasını kapat
-            this.Close();
+            Close();
         }
     }
 }

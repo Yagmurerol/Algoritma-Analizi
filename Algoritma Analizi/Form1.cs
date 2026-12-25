@@ -15,52 +15,49 @@ namespace Algoritma_Analizi
         public Form1()
         {
             InitializeComponent();
+            textSifre.UseSystemPasswordChar = true;
+            AcceptButton = btnGiris;
         }
 
         private void btnGiris_Click(object sender, EventArgs e)
         {
-            string girilenKullaniciAdi = textKullanıcıAdı.Text.Trim(); // .Trim() ile boşlukları temizler
-            string girilenSifre = textSifre.Text;
+            string kullaniciAdi = textKullanıcıAdı.Text.Trim();
+            string sifre = textSifre.Text;
+            Kullanici kullanici = Depo.Bul(kullaniciAdi);
 
-            // Örnek Giriş Kontrolü (Veritabanı kurulana kadar sabit kontrol)
-            if (girilenKullaniciAdi == "Yagmur" && girilenSifre == "12345")
+            // İlk kurulum: yönetici şifresini kodda tutmak yerine ilk giren belirler
+            if (kullanici == null && kullaniciAdi == Depo.YoneticiAdi && !Depo.Veri.Kullanicilar.Any(k => k.Yonetici))
             {
-                MessageBox.Show("Giriş Başarılı!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Ana Sayfayı açarken kullanıcı adını gönderiyoruz
-                AnaSayfa anaSayfa = new AnaSayfa(girilenKullaniciAdi);
-
-                anaSayfa.Show();
-                this.Hide();
-
-            }
-            else if (girilenKullaniciAdi == "Admin" && girilenSifre == "12345")
-            {
-                MessageBox.Show("Giriş Başarılı!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Ana Sayfayı açarken kullanıcı adını gönderiyoruz
-                Admin admin = new Admin();
-
-                admin.Show();
-                this.Hide();
+                if (MessageBox.Show("Henüz yönetici yok. Yazdığınız şifre yönetici şifresi olsun mu?", "İlk kurulum",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                string hata = Depo.KullaniciEkle(kullaniciAdi, "Yönetici", sifre, true);
+                if (hata != null)
+                {
+                    MessageBox.Show(hata, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                kullanici = Depo.Bul(kullaniciAdi);
             }
 
-            else
+            if (kullanici == null || !Depo.SifreDogru(kullanici, sifre))
             {
                 MessageBox.Show("Hatalı şifre veya kullanıcı adı.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textSifre.Clear();
                 textSifre.Focus();
+                return;
             }
-            
-            
+
+            Depo.Aktif = kullanici;
+            textSifre.Clear();
+            if (kullanici.Yonetici) new Admin().Show();
+            else new AnaSayfa(kullanici.KullaniciAdi).Show();
+            Hide();
         }
 
         private void linkKayıt_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            // Kayıt Formunu açıyoruz
-            Kayıt kayitEkrani = new Kayıt();
-            kayitEkrani.Show();
-            this.Hide();
+            new Kayıt().Show();
+            Hide();
         }
     }
 }

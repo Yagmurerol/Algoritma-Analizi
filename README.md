@@ -35,3 +35,12 @@ A desktop cinema ticketing, hall, and operational management system developed us
 * Digitalize traditional box-office operations to reduce manual errors and customer wait times.
 * Streamline seat allocation and reservation tracking through an organized data workflow.
 * Practice algorithmic design and desktop application architecture on a practical real-world scenario.
+
+## Kullanım
+
+Visual Studio ile `Algoritma Analizi.sln` dosyasını açıp çalıştırın.
+
+- **Yönetici:** Kullanıcı adına `Admin` yazıp en az 8 karakterlik bir şifre girin. İlk girişte yazdığınız şifre yönetici şifresi olur.
+- **Müşteri:** "Kayıt Ol" ile hesap açın; film, salon ve seans seçip koltuk ayırın.
+
+Kullanıcılar, filmler ve rezervasyonlar `%AppData%\SinemaRezervasyon\veri.xml` dosyasında saklanır. Şifreler düz metin değil, PBKDF2 hash olarak tutulur. Veriler tek bilgisayar içindir; birden çok gişe için ortak bir veritabanı gerekir.

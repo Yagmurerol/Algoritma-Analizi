@@ -1,0 +1,16 @@
+name: Derleme
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild "Algoritma Analizi/Algoritma Analizi.csproj" /p:Configuration=Release /warnaserror:CS0103,CS1061
