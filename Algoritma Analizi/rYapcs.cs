@@ -19,20 +19,11 @@ namespace Algoritma_Analizi
 
         private void rYapcs_Load(object sender, EventArgs e)
         {
-            comboBoxFilmAdi.Items.Add("Uykucu");
-            comboBoxFilmAdi.Items.Add("Yan Yana");
-            comboBoxFilmAdi.Items.Add("Evcil Hayvanlar Yolda");
-            comboBoxFilmAdi.Items.Add("İbi:Uzay Görevi");
-            comboBoxFilmAdi.Items.Add("Ölüme Koşan Adam");
-            comboBoxSalon.Items.Add("Salon 1");
-            comboBoxSalon.Items.Add("Salon 2");
-            comboBoxSalon.Items.Add("Salon 3");
-            comboBoxSalon.Items.Add("Salon 4");
-            comboBoxSeans.Items.Add("11:00");
-            comboBoxSeans.Items.Add("13:00");
-            comboBoxSeans.Items.Add("15:00");
-            comboBoxSeans.Items.Add("17:00");
-            comboBoxSeans.Items.Add("21:00");
+            comboBoxFilmAdi.Items.AddRange(Depo.Veri.Filmler.Select(f => (object)f.Ad).ToArray());
+            comboBoxSalon.Items.AddRange(new object[] { "Salon 1", "Salon 2", "Salon 3", "Salon 4" });
+            comboBoxSeans.Items.AddRange(new object[] { "11:00", "13:00", "15:00", "17:00", "21:00" });
+            foreach (ComboBox kutu in new[] { comboBoxFilmAdi, comboBoxSalon, comboBoxSeans })
+                kutu.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void btnRezYap_Click(object sender, EventArgs e)
@@ -43,13 +34,9 @@ namespace Algoritma_Analizi
                 return;
             }
 
-            Sinemacs s =new Sinemacs();
-            s.label5.Text = comboBoxFilmAdi.SelectedItem.ToString();
-            s.label6.Text = comboBoxSalon.SelectedItem.ToString();
-            s.label7.Text = comboBoxSeans.SelectedItem.ToString();
-            
-            s.Show();
-            this.Hide();
+            new Sinemacs(comboBoxFilmAdi.SelectedItem.ToString(), comboBoxSalon.SelectedItem.ToString(),
+                comboBoxSeans.SelectedItem.ToString()).Show();
+            Close();
         }
     }
 }
